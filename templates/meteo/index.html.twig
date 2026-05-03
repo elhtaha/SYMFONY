@@ -1,0 +1,40 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Weather App{% endblock %}
+
+{% block body %}
+
+<div style="text-align:center; margin-top:50px;">
+
+    <h1>🌦️ Application Météo</h1>
+
+    <form method="get" action="/">
+        <input type="text" name="ville" placeholder="Entrer une ville" value="{{ ville }}" required>
+        <button type="submit">Rechercher</button>
+    </form>
+
+    {% if erreur %}
+        <p style="color:red; margin-top:20px;">
+            {{ erreur }}
+        </p>
+    {% endif %}
+
+    {% if meteo %}
+        <div style="margin-top:30px; border:1px solid #ccc; padding:20px; display:inline-block;">
+
+            <h2>{{ meteo.ville }}, {{ meteo.pays }}</h2>
+
+            <img src="{{ meteo.icone }}" alt="icone météo">
+
+            <p><strong>Température :</strong> {{ meteo.temperature }} °C</p>
+            <p><strong>Ressenti :</strong> {{ meteo.ressenti }} °C</p>
+            <p><strong>Humidité :</strong> {{ meteo.humidite }} %</p>
+            <p><strong>Vent :</strong> {{ meteo.vent }} m/s</p>
+            <p><strong>Description :</strong> {{ meteo.description }}</p>
+
+        </div>
+    {% endif %}
+
+</div>
+
+{% endblock %}
